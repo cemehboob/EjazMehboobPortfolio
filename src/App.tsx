@@ -56,7 +56,8 @@ export default function App() {
     setIsChatLoading(true);
 
     try {
-      const historyPayload = chatMessages.map(m => ({
+      const firstUserIndex = chatMessages.findIndex(m => m.role === 'user');
+      const historyPayload = (firstUserIndex === -1 ? [] : chatMessages.slice(firstUserIndex)).map(m => ({
         role: m.role === 'user' ? 'user' : 'model',
         parts: [{ text: m.text }]
       }));
@@ -127,7 +128,7 @@ export default function App() {
 
           <div className="hidden md:flex items-center space-x-3">
             <a
-              href="/public/assets/aistudio/Ejaz_Mehboob_CV_DataScience_Oct2026_a5bf03a1.pdf"
+              href="/assets/aistudio/Ejaz_Mehboob_CV_DataScience_Oct2026_a5bf03a1.pdf"
               download="Ejaz_Mehboob_CV.pdf"
               className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-medium text-sm hover:from-teal-700 hover:to-cyan-700 shadow-sm transition-all"
             >
@@ -173,7 +174,7 @@ export default function App() {
             ))}
             <div className="pt-2">
               <a
-                href="/public/assets/aistudio/Ejaz_Mehboob_CV_DataScience_Oct2026_a5bf03a1.pdf"
+                href="/assets/aistudio/Ejaz_Mehboob_CV_DataScience_Oct2026_a5bf03a1.pdf"
                 download="Ejaz_Mehboob_CV.pdf"
                 className="flex items-center justify-center space-x-2 w-full px-4 py-3 rounded-xl bg-teal-600 text-white font-medium shadow"
               >
@@ -954,7 +955,7 @@ export default function App() {
 
                   <div className="pt-4 border-t border-slate-100">
                     <a
-                      href="/public/assets/aistudio/Ejaz_Mehboob_CV_DataScience_Oct2026_a5bf03a1.pdf"
+                      href="/assets/aistudio/Ejaz_Mehboob_CV_DataScience_Oct2026_a5bf03a1.pdf"
                       download="Ejaz_Mehboob_CV.pdf"
                       className="flex items-center justify-center space-x-2 w-full px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition-all shadow-sm"
                     >
